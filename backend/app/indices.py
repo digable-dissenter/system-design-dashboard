@@ -64,10 +64,8 @@ def getIndexSuperSector():
     results_df = merged_df_new.groupby(['Super Sector Code']).sum()
 
     resp = results_df.to_json(orient='records')
-    
-    resp.status_code = 200
-    
-    return resp
+
+    return resp, 200
 
 '''
 @app.route('/api/index/<indextype>')
